@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>拾光记 - 珍藏纪念日</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./icon.svg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // 防止在非 Node 环境下因找不到 process 而崩溃
+      window.process = window.process || { env: { API_KEY: '' } };
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              primary: '#FF7E67', // Warm Coral
+              secondary: '#4A90E2', // Calm Blue
+              accent: '#FFD700', // Gold
+              background: '#F9FAFB',
+            },
+            fontFamily: {
+              serif: ['"Noto Serif SC"', '"Songti SC"', 'serif'], // Add serif for poetic feel
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #F9FAFB;
+        -webkit-tap-highlight-color: transparent;
+      }
+      /* Hide scrollbar for clean UI in lists */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+    
+    <!-- 引入 Babel 使得浏览器可以直接运行 TSX 代码 -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.2.0",
+    "react/": "https://esm.sh/react@18.2.0/",
+    "react-dom": "https://esm.sh/react-dom@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "./App": "./App.tsx",
+    "./types": "./types.ts",
+    "./utils": "./utils.ts",
+    "./components/EventCard": "./components/EventCard.tsx",
+    "./components/EventForm": "./components/EventForm.tsx",
+    "./components/ConfirmModal": "./components/ConfirmModal.tsx",
+    "./components/AIWishModal": "./components/AIWishModal.tsx",
+    "./services/geminiService": "./services/geminiService.ts",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <!-- 关键修改：指定入口文件，并告诉 Babel 使用 React 和 TypeScript 预设进行编译 -->
+    <script type="text/babel" data-type="module" data-presets="typescript,react" src="./index.tsx"></script>
+  </body>
+</html>
